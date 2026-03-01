@@ -30,9 +30,9 @@ public class ApiKeyFilter extends OncePerRequestFilter {
                                     FilterChain filterChain) throws ServletException, IOException {
 
 
-        String apiKey = request.getParameter("apikey");
+        String apiKey = request.getHeader("X-API-Key");
         if (apiKey == null) {
-            filterChain.doFilter(request,response);
+            filterChain.doFilter(request, response);
         } else {
             ApiKey key = apiKeyService.getByApikeyValue(apiKey);
             if (key == null) {

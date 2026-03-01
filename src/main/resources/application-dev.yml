@@ -28,4 +28,4 @@ logging:
     com.diegobarrioh.akdemia: DEBUG
 
 storage:
-  location: '/Users/diegobarrioh/code/java/ak.demia/src/main/resources/upload-dir'
+  location: ${STORAGE_LOCATION:/tmp/akdemia-uploads}
